@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import CampoFutebol, { FORMACOES } from '../components/escalacao/CampoFutebol'
 import ListaConvocados from '../components/escalacao/ListaConvocados'
 
-const API_BASE = 'http://localhost:8000/api'
+const API_BASE = '/api'
 
 const FORMACOES_DISPONIVEIS = Object.keys(FORMACOES)
 
@@ -285,7 +285,7 @@ export default function EscalacaoPage() {
     return (
       <div className="max-w-7xl mx-auto px-4 py-16 text-center">
         <p className="text-red-400 text-lg">Erro ao carregar elenco: {erro}</p>
-        <p className="text-gray-500 text-sm mt-2">Verifique se o backend está rodando em localhost:8000</p>
+        <p className="text-gray-500 text-sm mt-2">Tente recarregar a página. Se o erro persistir, o servidor pode estar temporariamente indisponível.</p>
       </div>
     )
   }
