@@ -1,4 +1,5 @@
 import { toHoraSomenteBrasilia } from '../../utils/formatDate'
+import FlagIcon from '../FlagIcon'
 
 const BADGE = {
   agendado:     'bg-gray-800 text-gray-400',
@@ -29,7 +30,7 @@ export default function JogoCard({ jogo, compact = false }) {
       {/* Confronto */}
       <div className="flex items-center justify-between gap-2 flex-1">
         <div className="flex flex-col items-center flex-1 min-w-0 gap-1">
-          <span className="text-3xl leading-none">{jogo.selecao_a_bandeira || '🏴'}</span>
+          <FlagIcon codigoIso={jogo.selecao_a_iso} size={40} />
           <span className="text-[11px] text-gray-300 text-center leading-tight line-clamp-2">
             {jogo.selecao_a_nome}
           </span>
@@ -51,7 +52,7 @@ export default function JogoCard({ jogo, compact = false }) {
         </div>
 
         <div className="flex flex-col items-center flex-1 min-w-0 gap-1">
-          <span className="text-3xl leading-none">{jogo.selecao_b_bandeira || '🏴'}</span>
+          <FlagIcon codigoIso={jogo.selecao_b_iso} size={40} />
           <span className="text-[11px] text-gray-300 text-center leading-tight line-clamp-2">
             {jogo.selecao_b_nome}
           </span>

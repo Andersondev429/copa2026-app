@@ -1,4 +1,5 @@
 import { toHoraSomenteBrasilia } from '../../utils/formatDate'
+import FlagIcon from '../FlagIcon'
 
 // Cor de fundo da linha por posição (com base no status real do grupo)
 function corLinha(pos, totalJogosEncerrados) {
@@ -21,7 +22,7 @@ function MiniJogoCard({ jogo }) {
   return (
     <div className="flex items-center justify-between bg-[#1a1a1a] rounded-lg px-3 py-2 text-xs gap-2">
       <div className="flex items-center gap-1.5 flex-1 min-w-0">
-        <span className="text-base leading-none flex-shrink-0">{jogo.selecao_a_bandeira || '?'}</span>
+        <FlagIcon codigoIso={jogo.selecao_a_iso} size={18} />
         <span className="text-gray-300 truncate">{jogo.selecao_a_nome}</span>
       </div>
       <div className="flex-shrink-0 text-center px-2">
@@ -37,7 +38,7 @@ function MiniJogoCard({ jogo }) {
       </div>
       <div className="flex items-center gap-1.5 flex-1 min-w-0 justify-end">
         <span className="text-gray-300 truncate text-right">{jogo.selecao_b_nome}</span>
-        <span className="text-base leading-none flex-shrink-0">{jogo.selecao_b_bandeira || '?'}</span>
+        <FlagIcon codigoIso={jogo.selecao_b_iso} size={18} />
       </div>
     </div>
   )
@@ -64,7 +65,7 @@ export default function TabelaGrupo({ grupo, mostrarJogos = false, compact = fal
       <div className="px-4 py-3 border-b border-copa-border flex items-center justify-between bg-[#1a1a1a]">
         <div className="flex items-center gap-2">
           {cabecaDeChave && (
-            <span className="text-2xl leading-none">{cabecaDeChave.bandeira_emoji}</span>
+            <FlagIcon codigoIso={cabecaDeChave.codigo_iso} size={28} />
           )}
           <h3 className="font-display text-xl text-copa-yellow tracking-widest">
             GRUPO {grupo.grupo}
@@ -113,7 +114,7 @@ export default function TabelaGrupo({ grupo, mostrarJogos = false, compact = fal
                 {/* Seleção */}
                 <td className="px-2 py-2.5">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-base leading-none">{s.bandeira_emoji}</span>
+                    <FlagIcon codigoIso={s.codigo_iso} size={20} />
                     <span className={`truncate ${s.posicao <= 2 && jogosEncerrados > 0 ? 'text-green-300' : 'text-gray-200'}`}>
                       {s.nome_pt}
                     </span>

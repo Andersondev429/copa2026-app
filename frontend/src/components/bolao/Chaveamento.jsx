@@ -1,3 +1,4 @@
+import FlagIcon from '../FlagIcon'
 
 // ─── Utilitário: determina vencedor de um confronto KO ────────────────────────
 
@@ -82,7 +83,7 @@ function JogoKO({ selecaoA, selecaoB, palpite, onChange, label, destacado }) {
       >
         {selecaoA ? (
           <>
-            <span className="text-base leading-none flex-shrink-0">{selecaoA.bandeira_emoji || '🏳'}</span>
+            <FlagIcon codigoIso={selecaoA.codigo_iso} size={20} />
             <span className={`text-xs flex-1 truncate ${isVencedorA() ? 'text-green-300 font-bold' : 'text-gray-300'}`}>
               {selecaoA.nome_pt ?? selecaoA.nome ?? '?'}
             </span>
@@ -111,7 +112,7 @@ function JogoKO({ selecaoA, selecaoB, palpite, onChange, label, destacado }) {
       >
         {selecaoB ? (
           <>
-            <span className="text-base leading-none flex-shrink-0">{selecaoB.bandeira_emoji || '🏳'}</span>
+            <FlagIcon codigoIso={selecaoB.codigo_iso} size={20} />
             <span className={`text-xs flex-1 truncate ${isVencedorB() ? 'text-green-300 font-bold' : 'text-gray-300'}`}>
               {selecaoB.nome_pt ?? selecaoB.nome ?? '?'}
             </span>
@@ -221,7 +222,7 @@ function Campeao({ selecao }) {
         <span className="text-4xl">🏆</span>
         {selecao ? (
           <>
-            <span className="text-3xl leading-none">{selecao.bandeira_emoji || '🏳'}</span>
+            <FlagIcon codigoIso={selecao.codigo_iso} size={40} />
             <span className="text-copa-gold font-display text-lg tracking-wide text-center leading-tight">
               {selecao.nome_pt ?? selecao.nome}
             </span>

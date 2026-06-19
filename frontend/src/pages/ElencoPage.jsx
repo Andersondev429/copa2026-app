@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
+import FlagIcon from '../components/FlagIcon'
 
 // ── Constantes de domínio ──────────────────────────────────────────────────────
 const CONFEDERACOES = ['CONMEBOL', 'UEFA', 'CAF', 'CONCACAF', 'AFC', 'OFC']
@@ -63,7 +64,7 @@ function SelecaoCard({ selecao, onClick }) {
     >
       {/* Bandeira e grupo */}
       <div className="flex items-start justify-between mb-3">
-        <span className="text-5xl leading-none">{selecao.bandeira_emoji || '🏳'}</span>
+        <FlagIcon codigoIso={selecao.codigo_iso} size={56} />
         <div className="text-right">
           <span className="text-[10px] text-gray-500 font-mono uppercase tracking-widest">
             Grupo
@@ -257,8 +258,8 @@ function SelecaoDetalhe({ selecao, selecoes, onVoltar, onNavegar }) {
       <div className="bg-copa-card border border-copa-border rounded-2xl p-6 mb-6">
         <div className="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
           {/* Bandeira grande */}
-          <div className="text-7xl leading-none flex-shrink-0 select-none">
-            {selecao.bandeira_emoji || '🏳'}
+          <div className="leading-none flex-shrink-0 select-none">
+            <FlagIcon codigoIso={selecao.codigo_iso} size={88} className="rounded" />
           </div>
 
           {/* Informações principais */}
@@ -282,7 +283,7 @@ function SelecaoDetalhe({ selecao, selecoes, onVoltar, onNavegar }) {
             </div>
 
             <p className="text-sm text-gray-500 mb-3">
-              {selecao.confederacao} · {selecao.codigo_iso}
+              {selecao.confederacao}
             </p>
 
             {/* Metadados em linha */}

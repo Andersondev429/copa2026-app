@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import FlagIcon from '../FlagIcon'
 
 const POTE_CORES = {
   1: 'border-copa-gold text-copa-gold',
@@ -21,7 +22,7 @@ export default function PotesSection({ selecoes = [] }) {
           <ul className="space-y-2">
             {porPote(pote).map(s => (
               <li key={s.id} className="flex items-center gap-2 text-sm">
-                <span className="text-xl leading-none">{s.bandeira_emoji}</span>
+                <FlagIcon codigoIso={s.codigo_iso} size={22} />
                 <span className="text-gray-300 truncate">{s.nome_pt}</span>
                 {s.eh_cabeca_chave ? (
                   <span className="ml-auto text-[9px] text-copa-gold border border-copa-gold/40 rounded px-1">★</span>

@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react'
 import { calcularClassificacaoPorGrupo } from '../../utils/chaveamento'
+import FlagIcon from '../FlagIcon'
 
 // Letras dos 12 grupos
 const GRUPOS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L']
@@ -60,8 +61,8 @@ function CardPalpiteJogo({ jogo, palpite, onPalpiteChange }) {
   // IDs e nomes das seleções — suporta objeto aninhado ou flat
   const nomeA  = jogo.selecao_a?.nome_pt  ?? jogo.selecao_a_nome  ?? '?'
   const nomeB  = jogo.selecao_b?.nome_pt  ?? jogo.selecao_b_nome  ?? '?'
-  const flagA  = jogo.selecao_a?.bandeira_emoji ?? jogo.selecao_a_bandeira ?? '🏳'
-  const flagB  = jogo.selecao_b?.bandeira_emoji ?? jogo.selecao_b_bandeira ?? '🏳'
+  const isoA  = jogo.selecao_a?.codigo_iso ?? jogo.selecao_a_iso ?? ''
+  const isoB  = jogo.selecao_b?.codigo_iso ?? jogo.selecao_b_iso ?? ''
 
   const currentA = preenchido ? Number(golsA) : 0
   const currentB = preenchido ? Number(golsB) : 0
@@ -86,7 +87,7 @@ function CardPalpiteJogo({ jogo, palpite, onPalpiteChange }) {
       <div className="flex items-center gap-2">
         {/* Seleção A */}
         <div className="flex items-center gap-1.5 flex-1 min-w-0">
-          <span className="text-xl leading-none flex-shrink-0">{flagA}</span>
+          <FlagIcon codigoIso={isoA} size={22} />
           <span className="text-xs text-gray-300 truncate">{nomeA}</span>
         </div>
 
@@ -108,7 +109,7 @@ function CardPalpiteJogo({ jogo, palpite, onPalpiteChange }) {
         {/* Seleção B */}
         <div className="flex items-center gap-1.5 flex-1 min-w-0 justify-end">
           <span className="text-xs text-gray-300 truncate text-right">{nomeB}</span>
-          <span className="text-xl leading-none flex-shrink-0">{flagB}</span>
+          <FlagIcon codigoIso={isoB} size={22} />
         </div>
       </div>
 
@@ -176,7 +177,7 @@ function MiniTabela({ selecoes }) {
                 {/* Seleção */}
                 <td className="px-1 py-2.5">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-base leading-none flex-shrink-0">{s.bandeira_emoji}</span>
+                    <FlagIcon codigoIso={s.codigo_iso} size={18} />
                     <span className={`truncate ${s.posicao <= 2 && temPalpites ? 'text-green-300' : 'text-gray-300'}`}>
                       {s.nome_pt ?? s.nome}
                     </span>
@@ -319,7 +320,7 @@ export default function SimuladorGrupos({
           </h3>
           {grupoAtivoObj?.selecoes?.find(s => s.eh_cabeca_chave) && (
             <span className="text-2xl leading-none">
-              {grupoAtivoObj.selecoes.find(s => s.eh_cabeca_chave).bandeira_emoji}
+              <FlagIcon codigoIso={grupoAtivoObj.selecoes.find(s => s.eh_cabeca_chave)?.codigo_iso} size={22} />
             </span>
           )}
         </div>

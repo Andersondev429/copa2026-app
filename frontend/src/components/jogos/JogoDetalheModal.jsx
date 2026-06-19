@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { toHorarioBrasilia, toDataBrasilia, toHoraSomenteBrasilia } from '../../utils/formatDate'
+import FlagIcon from '../FlagIcon'
 
 const STATUS_LABEL = {
   agendado:     'Agendado',
@@ -63,7 +64,7 @@ function MiniTabela({ grupo }) {
               <td className="py-1.5">{s.posicao}</td>
               <td className="py-1.5">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-base leading-none">{s.bandeira_emoji}</span>
+                  <FlagIcon codigoIso={s.codigo_iso} size={20} />
                   <span className="truncate max-w-[120px]">{s.nome_pt}</span>
                 </div>
               </td>
@@ -164,7 +165,7 @@ export default function JogoDetalheModal({ jogoId, onClose }) {
               {/* Confronto */}
               <div className="flex items-center justify-center gap-4 py-6">
                 <div className="flex flex-col items-center gap-2 flex-1">
-                  <span className="text-6xl leading-none">{jogo.selecao_a_bandeira || '?'}</span>
+                  <FlagIcon codigoIso={jogo.selecao_a_iso} size={72} />
                   <span className="text-sm text-gray-200 text-center font-medium leading-tight">
                     {jogo.selecao_a_nome}
                   </span>
@@ -197,7 +198,7 @@ export default function JogoDetalheModal({ jogoId, onClose }) {
                 </div>
 
                 <div className="flex flex-col items-center gap-2 flex-1">
-                  <span className="text-6xl leading-none">{jogo.selecao_b_bandeira || '?'}</span>
+                  <FlagIcon codigoIso={jogo.selecao_b_iso} size={72} />
                   <span className="text-sm text-gray-200 text-center font-medium leading-tight">
                     {jogo.selecao_b_nome}
                   </span>
