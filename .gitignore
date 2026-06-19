@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Build / distribution
+build/
+dist/
+
+# Node.js
+node_modules/
+
+# Vite
+.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
